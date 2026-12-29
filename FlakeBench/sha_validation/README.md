@@ -61,6 +61,14 @@ Observations:
   318 project–commit–module combinations); the 6 large projects (hadoop, androidx, wildfly, pulsar, neo4j, camel)
   are validated in `validation_all98.csv` and will be added.
 
+## How the results were produced
+
+The results were produced over several Google Colab sessions: first the 92 smaller projects, then the 6 large ones
+(hadoop, androidx, wildfly, pulsar, neo4j, camel), using the functions in `validate_flakebench_shas.py`.
+The code was improved during the work (e.g. accepting all test-folder names, finding inherited test methods,
+handling non-UTF-8 files); projects affected by a fix were re-run, and the parent-commit / reformatted check was
+applied to all non-matching tests. Running the script from scratch on all 98 projects uses the same method.
+
 ## Reproducing
 
 In Google Colab (CPU runtime), run `validate_flakebench_shas.py`, then:
